@@ -1,0 +1,37 @@
+# Configuración común a todos los entornos.
+# Los valores sensibles NUNCA se escriben aquí: se leen de variables de entorno con ${NOMBRE}.
+
+spring:
+  application:
+    name: apapacho-api
+
+  # Si no se indica perfil, se usa "dev". En producción se arranca con SPRING_PROFILES_ACTIVE=prod.
+  profiles:
+    default: dev
+
+  datasource:
+    url: ${DB_URL}
+    username: ${DB_USERNAME}
+    password: ${DB_PASSWORD}
+
+  jpa:
+    # Cierra la sesión de Hibernate al terminar el servicio, no al terminar la petición HTTP.
+    # Evita consultas "escondidas" desde el controller (problema N+1).
+    open-in-view: false
+    hibernate:
+      # Hibernate solo VALIDA que las entidades coincidan con las tablas. Las tablas las crea Flyway.
+      ddl-auto: validate
+    properties:
+      hibernate:
+        # Las fechas se guardan y leen siempre en UTC.
+        jdbc:
+          time_zone: UTC
+
+  flyway:
+    # Migraciones en src/main/resources/db/migration (valor por defecto, se deja explícito).
+    locations: classpath:db/migration
+
+server:
+  error:
+    # Nunca enviar trazas de pila al cliente.
+    include-stacktrace: never

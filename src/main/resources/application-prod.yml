@@ -1,0 +1,6 @@
+# Perfil de producción.
+# Todo sale de variables de entorno: DB_URL, DB_USERNAME, DB_PASSWORD.
+
+spring:
+  jpa:
+    show-sql: false

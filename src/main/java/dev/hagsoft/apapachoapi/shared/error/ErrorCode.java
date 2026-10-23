@@ -1,0 +1,44 @@
+package dev.hagsoft.apapachoapi.shared.error;
+
+import lombok.Getter;
+import lombok.RequiredArgsConstructor;
+import org.springframework.http.HttpStatus;
+import org.springframework.http.HttpStatusCode;
+
+/**
+ * Códigos de error estables que recibe el cliente en la propiedad "code" de la respuesta.
+ * El cliente Flutter decide qué hacer según este código, nunca según el texto del mensaje.
+ *
+ * <p>Cada módulo agrega aquí los suyos (ej. RECIPIENT_NOT_FOUND, PAIRING_CODE_EXPIRED).
+ * Una vez publicado un código, no se renombra.</p>
+ */
+@Getter
+@RequiredArgsConstructor
+public enum ErrorCode {
+
+    // Genéricos
+    BAD_REQUEST(HttpStatus.BAD_REQUEST),
+    VALIDATION_FAILED(HttpStatus.BAD_REQUEST),
+    UNAUTHORIZED(HttpStatus.UNAUTHORIZED),
+    FORBIDDEN(HttpStatus.FORBIDDEN),
+    NOT_FOUND(HttpStatus.NOT_FOUND),
+    METHOD_NOT_ALLOWED(HttpStatus.METHOD_NOT_ALLOWED),
+    CONCURRENT_MODIFICATION(HttpStatus.CONFLICT),
+    INTERNAL_ERROR(HttpStatus.INTERNAL_SERVER_ERROR),
+
+    // Sincronización / identificadores generados por el cliente
+    ID_CONFLICT(HttpStatus.CONFLICT);
+
+    private final HttpStatus status;
+
+    /** Código genérico para errores que lanza el propio Spring (404 de ruta, 405, JSON mal formado...). */
+    public static ErrorCode fromStatus(HttpStatusCode status) {
+        return switch (status.value()) {
+            case 401 -> UNAUTHORIZED;
+            case 403 -> FORBIDDEN;
+            case 404 -> NOT_FOUND;
+            case 405 -> METHOD_NOT_ALLOWED;
+            default -> status.is5xxServerError() ? INTERNAL_ERROR : BAD_REQUEST;
+        };
+    }
+}
