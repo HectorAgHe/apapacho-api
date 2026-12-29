@@ -1,11 +1,12 @@
 # Perfil de desarrollo local.
-# La contraseña sigue saliendo de la variable de entorno DB_PASSWORD.
+# La contraseña NO va aquí: se pone en config/application-dev.yml (raíz del proyecto, ignorado por git)
+# o en la variable de entorno DB_PASSWORD.
 
 spring:
   datasource:
     url: jdbc:postgresql://localhost:5432/apapacho_db
     username: postgres
-    password: ${DB_PASSWORD}
+    password: ${DB_PASSWORD:}
 
   jpa:
     # Muestra en consola el SQL que ejecuta Hibernate (solo en dev).
@@ -13,3 +14,7 @@ spring:
     properties:
       hibernate:
         format_sql: true
+
+  flyway:
+    # Además de las migraciones normales, carga las cuentas ficticias de db/dev.
+    locations: classpath:db/migration,classpath:db/dev

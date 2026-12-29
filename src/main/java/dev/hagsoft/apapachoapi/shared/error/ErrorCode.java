@@ -27,7 +27,18 @@ public enum ErrorCode {
     INTERNAL_ERROR(HttpStatus.INTERNAL_SERVER_ERROR),
 
     // Sincronización / identificadores generados por el cliente
-    ID_CONFLICT(HttpStatus.CONFLICT);
+    ID_CONFLICT(HttpStatus.CONFLICT),
+
+    // identity
+    ACCOUNT_NOT_FOUND(HttpStatus.NOT_FOUND),
+
+    // carecircle
+    RECIPIENT_NOT_FOUND(HttpStatus.NOT_FOUND),
+    MEMBER_NOT_FOUND(HttpStatus.NOT_FOUND),
+    INVALID_TIME_ZONE(HttpStatus.BAD_REQUEST),
+    ALREADY_MEMBER(HttpStatus.CONFLICT),
+    LAST_ADMIN(HttpStatus.CONFLICT),
+    LAST_EMERGENCY_CONTACT(HttpStatus.CONFLICT);
 
     private final HttpStatus status;
 
