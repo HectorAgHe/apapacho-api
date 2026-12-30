@@ -45,7 +45,13 @@ public enum ErrorCode {
     CONTACT_NOT_FOUND(HttpStatus.NOT_FOUND),
     PHOTO_NOT_FOUND(HttpStatus.NOT_FOUND),
     MEET_URL_REQUIRED(HttpStatus.BAD_REQUEST),
-    UNSUPPORTED_IMAGE(HttpStatus.UNSUPPORTED_MEDIA_TYPE);
+    UNSUPPORTED_IMAGE(HttpStatus.UNSUPPORTED_MEDIA_TYPE),
+
+    // agenda
+    AGENDA_ITEM_NOT_FOUND(HttpStatus.NOT_FOUND),
+    INVALID_RECURRENCE(HttpStatus.BAD_REQUEST),
+    INVALID_DATE_RANGE(HttpStatus.BAD_REQUEST),
+    NOT_AN_OCCURRENCE(HttpStatus.BAD_REQUEST);
 
     private final HttpStatus status;
 
