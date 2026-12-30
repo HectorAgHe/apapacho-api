@@ -41,6 +41,15 @@ apapacho:
   photos:
     # Carpeta donde se guardan las fotos de los contactos (ignorada por git: son datos personales).
     dir: ${PHOTOS_DIR:./data/photos}
+  alerts:
+    # Si nadie responde un SOS en este tiempo, se avisa por SMS al siguiente contacto de emergencia.
+    escalate-after: 2m
+    # Al terminar la lista de contactos, cuánto se espera para empezar otra ronda.
+    retry-after: 5m
+    # En cuántas rondas se manda SMS (tiene costo). Las siguientes son solo push, hasta que alguien responda.
+    sms-rounds: 3
+    # Cada cuánto se revisa si hay alertas sin respuesta.
+    check-every: 30s
 
 server:
   tomcat:

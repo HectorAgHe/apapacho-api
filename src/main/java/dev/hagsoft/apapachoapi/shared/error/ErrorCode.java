@@ -51,7 +51,11 @@ public enum ErrorCode {
     AGENDA_ITEM_NOT_FOUND(HttpStatus.NOT_FOUND),
     INVALID_RECURRENCE(HttpStatus.BAD_REQUEST),
     INVALID_DATE_RANGE(HttpStatus.BAD_REQUEST),
-    NOT_AN_OCCURRENCE(HttpStatus.BAD_REQUEST);
+    NOT_AN_OCCURRENCE(HttpStatus.BAD_REQUEST),
+
+    // alerts
+    ALERT_NOT_FOUND(HttpStatus.NOT_FOUND),
+    ALERT_ALREADY_CLOSED(HttpStatus.CONFLICT);
 
     private final HttpStatus status;
 
