@@ -35,3 +35,6 @@ build/
 
 ### Secretos locales (Spring Boot carga ./config/ automáticamente) ###
 /config/
+
+### Fotos de contactos en desarrollo (datos personales) ###
+/data/

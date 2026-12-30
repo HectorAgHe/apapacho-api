@@ -23,6 +23,7 @@ public enum ErrorCode {
     FORBIDDEN(HttpStatus.FORBIDDEN),
     NOT_FOUND(HttpStatus.NOT_FOUND),
     METHOD_NOT_ALLOWED(HttpStatus.METHOD_NOT_ALLOWED),
+    PAYLOAD_TOO_LARGE(HttpStatus.CONTENT_TOO_LARGE),
     CONCURRENT_MODIFICATION(HttpStatus.CONFLICT),
     INTERNAL_ERROR(HttpStatus.INTERNAL_SERVER_ERROR),
 
@@ -38,7 +39,13 @@ public enum ErrorCode {
     INVALID_TIME_ZONE(HttpStatus.BAD_REQUEST),
     ALREADY_MEMBER(HttpStatus.CONFLICT),
     LAST_ADMIN(HttpStatus.CONFLICT),
-    LAST_EMERGENCY_CONTACT(HttpStatus.CONFLICT);
+    LAST_EMERGENCY_CONTACT(HttpStatus.CONFLICT),
+
+    // communication
+    CONTACT_NOT_FOUND(HttpStatus.NOT_FOUND),
+    PHOTO_NOT_FOUND(HttpStatus.NOT_FOUND),
+    MEET_URL_REQUIRED(HttpStatus.BAD_REQUEST),
+    UNSUPPORTED_IMAGE(HttpStatus.UNSUPPORTED_MEDIA_TYPE);
 
     private final HttpStatus status;
 
@@ -49,6 +56,7 @@ public enum ErrorCode {
             case 403 -> FORBIDDEN;
             case 404 -> NOT_FOUND;
             case 405 -> METHOD_NOT_ALLOWED;
+            case 413 -> PAYLOAD_TOO_LARGE;
             default -> status.is5xxServerError() ? INTERNAL_ERROR : BAD_REQUEST;
         };
     }

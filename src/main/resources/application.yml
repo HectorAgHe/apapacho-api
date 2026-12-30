@@ -31,7 +31,22 @@ spring:
     # Migraciones en src/main/resources/db/migration (valor por defecto, se deja explícito).
     locations: classpath:db/migration
 
+  servlet:
+    multipart:
+      # Tamaño máximo de una foto. Si se rebasa, la API responde 413.
+      max-file-size: 5MB
+      max-request-size: 6MB
+
+apapacho:
+  photos:
+    # Carpeta donde se guardan las fotos de los contactos (ignorada por git: son datos personales).
+    dir: ${PHOTOS_DIR:./data/photos}
+
 server:
+  tomcat:
+    # Cuánto termina de leer Tomcat de una petición rechazada. Con el valor por defecto (2MB) cortaría
+    # la conexión y el cliente no alcanzaría a recibir el 413.
+    max-swallow-size: 30MB
   error:
     # Nunca enviar trazas de pila al cliente.
     include-stacktrace: never

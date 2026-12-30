@@ -1,6 +1,7 @@
 package dev.hagsoft.apapachoapi.shared.error;
 
 import lombok.extern.slf4j.Slf4j;
+import org.springframework.dao.DataIntegrityViolationException;
 import org.springframework.dao.OptimisticLockingFailureException;
 import org.springframework.http.HttpHeaders;
 import org.springframework.http.HttpStatusCode;
@@ -49,6 +50,17 @@ public class GlobalExceptionHandler extends ResponseEntityExceptionHandler {
     public ResponseEntity<ProblemDetail> handleOptimisticLock(OptimisticLockingFailureException ex) {
         return problem(ErrorCode.CONCURRENT_MODIFICATION,
                 "El registro fue modificado por otra operación. Vuelve a cargarlo.");
+    }
+
+    /**
+     * La base rechazó el cambio por una regla UNIQUE o una llave foránea. Los servicios revisan esto antes
+     * de guardar, así que solo ocurre si dos peticiones guardan lo mismo a la vez. Reintentar lo resuelve.
+     */
+    @ExceptionHandler(DataIntegrityViolationException.class)
+    public ResponseEntity<ProblemDetail> handleDataIntegrity(DataIntegrityViolationException ex) {
+        log.warn("La base rechazó un cambio por una restricción: {}", ex.getClass().getSimpleName());
+        return problem(ErrorCode.CONCURRENT_MODIFICATION,
+                "Otra operación guardó lo mismo al mismo tiempo. Intenta de nuevo.");
     }
 
     /** Cualquier otra cosa: se registra completa en el log del servidor y al cliente solo se le dice que falló. */
